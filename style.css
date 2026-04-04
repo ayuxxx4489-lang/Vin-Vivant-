@@ -1,0 +1,801 @@
+/* ========================================
+   Vin Vivant — Design System
+   ======================================== */
+
+:root {
+  --wine:        #722F37;
+  --wine-dark:   #4A1C23;
+  --wine-deep:   #2D1117;
+  --gold:        #C9A96E;
+  --gold-light:  #E2CFA5;
+  --cream:       #FAF6F0;
+  --cream-dark:  #F0E8DC;
+  --text:        #2D2226;
+  --text-light:  #6B5B62;
+  --white:       #FFFFFF;
+
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body:    'Noto Sans JP', sans-serif;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ========================================
+   Reset & Base
+   ======================================== */
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-body);
+  font-weight: 300;
+  color: var(--text);
+  background: var(--cream);
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ========================================
+   Utilities
+   ======================================== */
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.section {
+  padding: 7rem 0;
+}
+
+.section-label {
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.75rem;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 1.5rem;
+  color: var(--wine-dark);
+}
+
+.section-title .accent {
+  color: var(--wine);
+}
+
+.section-intro {
+  max-width: 680px;
+  font-size: 1.05rem;
+  color: var(--text-light);
+  margin-bottom: 3rem;
+  line-height: 2;
+}
+
+/* ========================================
+   Buttons
+   ======================================== */
+
+.btn {
+  display: inline-block;
+  padding: 0.875rem 2.25rem;
+  border-radius: 2px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  transition: all 0.3s var(--ease);
+  cursor: pointer;
+  border: none;
+}
+
+.btn-primary {
+  background: var(--wine);
+  color: var(--white);
+}
+
+.btn-primary:hover {
+  background: var(--wine-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(114, 47, 55, 0.25);
+}
+
+.btn-outline {
+  border: 1px solid var(--gold);
+  color: var(--gold-light);
+  background: transparent;
+}
+
+.btn-outline:hover {
+  background: var(--gold);
+  color: var(--wine-deep);
+}
+
+/* ========================================
+   Navigation
+   ======================================== */
+
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 1.25rem 0;
+  transition: all 0.4s var(--ease);
+}
+
+.nav.scrolled {
+  background: rgba(45, 17, 23, 0.95);
+  backdrop-filter: blur(12px);
+  padding: 0.75rem 0;
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.15);
+}
+
+.nav-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.05em;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 2.5rem;
+}
+
+.nav-links a {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--cream);
+  letter-spacing: 0.05em;
+  transition: color 0.3s;
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: width 0.3s var(--ease);
+}
+
+.nav-links a:hover {
+  color: var(--gold);
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--cream);
+  transition: all 0.3s var(--ease);
+}
+
+/* ========================================
+   Hero
+   ======================================== */
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: var(--wine-deep);
+  overflow: hidden;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(114, 47, 55, 0.4) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 50%, rgba(201, 169, 110, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 100%, rgba(114, 47, 55, 0.3) 0%, transparent 60%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 2rem;
+}
+
+.hero-sub {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--gold);
+  letter-spacing: 0.15em;
+  margin-bottom: 1rem;
+  opacity: 0;
+  animation: fadeUp 1s 0.3s var(--ease) forwards;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 10vw, 7rem);
+  font-weight: 700;
+  color: var(--cream);
+  letter-spacing: 0.05em;
+  line-height: 1.1;
+  opacity: 0;
+  animation: fadeUp 1s 0.5s var(--ease) forwards;
+}
+
+.hero-tagline {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 3vw, 1.5rem);
+  color: var(--gold-light);
+  letter-spacing: 0.3em;
+  margin-top: 0.5rem;
+  opacity: 0;
+  animation: fadeUp 1s 0.7s var(--ease) forwards;
+}
+
+.hero-desc {
+  font-size: 1rem;
+  color: var(--cream-dark);
+  margin-top: 1.5rem;
+  font-weight: 300;
+  opacity: 0;
+  animation: fadeUp 1s 0.9s var(--ease) forwards;
+}
+
+.hero-buttons {
+  margin-top: 2.5rem;
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 1s 1.1s var(--ease) forwards;
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  z-index: 2;
+  opacity: 0;
+  animation: fadeIn 1s 1.5s var(--ease) forwards;
+}
+
+.hero-scroll span {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+.hero-scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: scrollPulse 2s infinite;
+}
+
+/* ========================================
+   About
+   ======================================== */
+
+.about {
+  background: var(--white);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.about-image-placeholder {
+  aspect-ratio: 3 / 4;
+  background: linear-gradient(135deg, var(--wine-dark), var(--wine));
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 3rem;
+  color: var(--gold);
+  font-style: italic;
+}
+
+.about-text p {
+  color: var(--text-light);
+  margin-bottom: 1rem;
+  line-height: 2;
+}
+
+.about-roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.role-tag {
+  padding: 0.4rem 1rem;
+  background: var(--cream);
+  color: var(--wine);
+  font-size: 0.8rem;
+  font-weight: 500;
+  border-radius: 2px;
+  letter-spacing: 0.05em;
+}
+
+/* ========================================
+   Shop
+   ======================================== */
+
+.shop {
+  background: var(--cream);
+}
+
+.shop-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.card {
+  background: var(--white);
+  padding: 2.5rem;
+  border-radius: 4px;
+  border: 1px solid var(--cream-dark);
+  transition: all 0.4s var(--ease);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(45, 17, 23, 0.08);
+  border-color: var(--gold-light);
+}
+
+.card-icon {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.card h3 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--wine-dark);
+  margin-bottom: 0.75rem;
+}
+
+.card p {
+  font-size: 0.95rem;
+  color: var(--text-light);
+  line-height: 1.9;
+  margin-bottom: 1.25rem;
+}
+
+.card-link {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--wine);
+  letter-spacing: 0.05em;
+  transition: color 0.3s;
+}
+
+.card-link:hover {
+  color: var(--gold);
+}
+
+.shop-cta {
+  text-align: center;
+}
+
+/* ========================================
+   Wine Bar
+   ======================================== */
+
+.winebar {
+  background: var(--wine-deep);
+  color: var(--cream);
+  overflow: hidden;
+}
+
+.winebar-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.winebar .section-label {
+  color: var(--gold);
+}
+
+.winebar .section-title {
+  color: var(--cream);
+}
+
+.winebar-text p {
+  color: rgba(250, 246, 240, 0.75);
+  margin-bottom: 1.25rem;
+  line-height: 2;
+}
+
+.winebar-text .btn {
+  margin-top: 1rem;
+}
+
+.winebar-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.moon {
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #FFF8E7, var(--gold-light), var(--gold));
+  position: relative;
+  box-shadow:
+    0 0 60px rgba(201, 169, 110, 0.3),
+    0 0 120px rgba(201, 169, 110, 0.15);
+  animation: moonGlow 4s ease-in-out infinite alternate;
+}
+
+.moon-glow {
+  position: absolute;
+  inset: -30px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201, 169, 110, 0.15), transparent 70%);
+}
+
+/* ========================================
+   Activities
+   ======================================== */
+
+.activities {
+  background: var(--white);
+}
+
+.activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.activity-item {
+  display: flex;
+  gap: 2.5rem;
+  padding: 2.5rem 0;
+  border-bottom: 1px solid var(--cream-dark);
+  transition: all 0.3s var(--ease);
+}
+
+.activity-item:first-child {
+  border-top: 1px solid var(--cream-dark);
+}
+
+.activity-item:hover {
+  padding-left: 1rem;
+}
+
+.activity-number {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--gold-light);
+  line-height: 1;
+  min-width: 60px;
+}
+
+.activity-content h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--wine-dark);
+  margin-bottom: 0.5rem;
+}
+
+.activity-content p {
+  font-size: 0.95rem;
+  color: var(--text-light);
+  line-height: 1.9;
+  margin-bottom: 0.75rem;
+}
+
+.activity-link {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--wine);
+  letter-spacing: 0.05em;
+  transition: color 0.3s;
+}
+
+.activity-link:hover {
+  color: var(--gold);
+}
+
+/* ========================================
+   Contact / SNS
+   ======================================== */
+
+.contact {
+  background: var(--cream);
+  text-align: center;
+}
+
+.sns-links {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.sns-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 2rem 3rem;
+  background: var(--white);
+  border: 1px solid var(--cream-dark);
+  border-radius: 4px;
+  transition: all 0.4s var(--ease);
+  min-width: 200px;
+}
+
+.sns-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(45, 17, 23, 0.08);
+  border-color: var(--gold);
+}
+
+.sns-icon {
+  font-size: 1.5rem;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--cream);
+  border-radius: 50%;
+}
+
+.sns-name {
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--wine-dark);
+}
+
+.sns-handle {
+  font-size: 0.8rem;
+  color: var(--text-light);
+}
+
+/* ========================================
+   Footer
+   ======================================== */
+
+.footer {
+  background: var(--wine-deep);
+  padding: 3rem 0;
+  text-align: center;
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.footer-logo {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.05em;
+}
+
+.footer-copy {
+  font-size: 0.8rem;
+  color: rgba(250, 246, 240, 0.4);
+}
+
+/* ========================================
+   Animations
+   ======================================== */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.3; }
+}
+
+@keyframes moonGlow {
+  from {
+    box-shadow:
+      0 0 60px rgba(201, 169, 110, 0.3),
+      0 0 120px rgba(201, 169, 110, 0.15);
+  }
+  to {
+    box-shadow:
+      0 0 80px rgba(201, 169, 110, 0.5),
+      0 0 160px rgba(201, 169, 110, 0.25);
+  }
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s var(--ease);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ========================================
+   Responsive
+   ======================================== */
+
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background: rgba(45, 17, 23, 0.98);
+    padding: 1.5rem 2rem;
+    gap: 1.25rem;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .nav-toggle {
+    display: flex;
+  }
+
+  .section {
+    padding: 4.5rem 0;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .about-image-placeholder {
+    aspect-ratio: 16 / 9;
+  }
+
+  .shop-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .winebar-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .winebar-visual {
+    order: -1;
+  }
+
+  .moon {
+    width: 160px;
+    height: 160px;
+  }
+
+  .activity-item {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .activity-number {
+    font-size: 1.8rem;
+  }
+
+  .sns-links {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .sns-card {
+    width: 100%;
+    max-width: 300px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: 3rem;
+  }
+
+  .container {
+    padding: 0 1.25rem;
+  }
+}
